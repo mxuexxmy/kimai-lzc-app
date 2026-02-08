@@ -1,0 +1,41 @@
+lzc-sdk-version: "0.1"
+name: Kimai
+package: xyz.mxue.kimai
+version: 0.0.1
+description: Kimai 是一款基于 Web 的多用户时间跟踪应用程序。适用于所有人：自由职业者、公司、组织 -
+  每个人都可以跟踪自己的时间、生成报告、创建发票以及执行更多操作。
+homepage: https://github.com/kimai/kimai
+author: kimai
+application:
+  subdomain: kimai
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://kimai.xyz.mxue.kimai.lzcapp:8001/
+services:
+  sqldb:
+    image: registry.lazycat.cloud/mxuexxmy/library/mysql:f9097d95a4ba5451
+    environment:
+      - MYSQL_DATABASE=kimai
+      - MYSQL_USER=kimaiuser
+      - MYSQL_PASSWORD=kimaipassword
+      - MYSQL_ROOT_PASSWORD=changemeplease
+    command: --default-storage-engine innodb
+    binds:
+      - /lzcapp/var/mysql:/var/lib/mysql
+    health_check:
+      test:
+        - mysqladmin -p$$MYSQL_ROOT_PASSWORD ping -h localhost
+      start_period: 10s
+  kimai:
+    image: registry.lazycat.cloud/mxuexxmy/kimai/kimai2:5602f80946c9adf1
+    environment:
+      - ADMINMAIL=admin@kimai.local
+      - ADMINPASS=changemeplease
+      - DATABASE_URL=mysql://kimaiuser:kimaipassword@sqldb/kimai?charset
+    binds:
+      - /lzcapp/var/data:/opt/kimai/var/data
+      - /lzcapp/var/plugins:/opt/kimai/var/plugins

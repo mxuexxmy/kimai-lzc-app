@@ -1,0 +1,40 @@
+{
+  "name": "Kimai",
+  "package": "xyz.mxue.kimai",
+  "description": "Kimai 是一款基于 Web 的多用户时间跟踪应用程序。适用于所有人：自由职业者、公司、组织 - 每个人都可以跟踪自己的时间、生成报告、创建发票以及执行更多操作。",
+  "homepage": "https://github.com/kimai/kimai",
+  "author": "kimai",
+  "app_features": [],
+  "subdomain": "kimai",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "kimai_8001_8001": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_mysql_8.3": {
+    "originalImage": "mysql:8.3",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mysql:f9097d95a4ba5451",
+    "timestamp": "2025-03-15T02:04:41.506Z"
+  },
+  "sqldb_volume_mysql_/var/lib/mysql_action": "emptyDir",
+  "sqldb_volume_/var/lib/mysql_location": "app_data",
+  "image_kimai_kimai2_apache": {
+    "originalImage": "kimai/kimai2:apache",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/kimai/kimai2:5602f80946c9adf1",
+    "timestamp": "2025-03-15T02:06:56.027Z"
+  },
+  "kimai_volume_data_/opt/kimai/var/data_action": "emptyDir",
+  "kimai_volume_/opt/kimai/var/data_location": "app_data",
+  "kimai_volume_plugins_/opt/kimai/var/plugins_action": "emptyDir",
+  "kimai_volume_/opt/kimai/var/plugins_location": "app_data"
+}
